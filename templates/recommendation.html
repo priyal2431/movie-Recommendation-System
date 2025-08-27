@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recommended Movies</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+        .movie-list {
+            padding: 20px;
+        }
+        .movie-card {
+            background: #f2f2f2;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .movie-card h3 {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div id="navbar"></div>
+
+<div class="movie-list">
+    <h1>🌟 Recommended Movies for You</h1>
+
+    <div class="movie-card">
+        <h3>Interstellar</h3>
+        <p>Genre: Sci-Fi, Drama | Rating: ⭐ 8.6</p>
+    </div>
+
+    <div class="movie-card">
+        <h3>Avengers: Endgame</h3>
+        <p>Genre: Action, Adventure | Rating: ⭐ 8.4</p>
+    </div>
+
+    <div class="movie-card">
+        <h3>The Dark Knight</h3>
+        <p>Genre: Action, Crime | Rating: ⭐ 9.0</p>
+    </div>
+
+    <div class="movie-card">
+        <h3>Parasite</h3>
+        <p>Genre: Thriller, Drama | Rating: ⭐ 8.6</p>
+    </div>
+
+</div>
+
+<script>
+    fetch("master_nav.html")
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("navbar").innerHTML = data;
+        })
+        .catch(error => {
+            console.error("Error loading navbar:", error);
+        });
+</script>
+
+</body>
+</html>

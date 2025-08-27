@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search Movies</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .search-box {
+      margin-bottom: 20px;
+    }
+
+    .search-box input[type="text"] {
+      padding: 10px;
+      width: 80%;
+      font-size: 16px;
+    }
+
+    .search-box button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .movie-results {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .movie-card {
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 10px;
+      width: 200px;
+      text-align: center;
+    }
+
+    .movie-card img {
+      width: 100%;
+      border-radius: 5px;
+    }
+
+    .movie-card h3 {
+      margin: 10px 0 5px;
+    }
+
+    .movie-card p {
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<div id="navbar"></div>
+
+<div class="container">
+  <h1>🔍 Search Movies</h1>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Enter movie title...">
+    <button onclick="searchMovies()">Search</button>
+  </div>
+
+  <div class="movie-results" id="resultsContainer">
+    <!-- Search results will appear here -->
+  </div>
+</div>
+
+<script>
+  // Load the shared navigation bar
+  fetch('master_nav.html')
+    .then(res => res.text())
+    .then(data => document.getElementById('navbar').innerHTML = data);
+
+  // Dummy movie data
+  const movieList = [
+    { title: "Barbie", genre: "Comedy", img: "https://image.tmdb.org/t/p/w500/mY0mQ4B4Yt2v9t4k5xW3k6M7F2X.jpg" },
+    { title: "Oppenheimer", genre: "Drama", img: "https://image.tmdb.org/t/p/w500/ehWfCEHW6azy2LBMYwH6MK5CmP4.jpg" },
+    { title: "Dune: Part Two", genre: "Sci-Fi", img: "https://image.tmdb.org/t/p/w500/w0C6xR9kM4rWp8Z2b6l4x6V1S8.jpg" },
+    { title: "Spider-Man: Across the Spider-Verse", genre: "Animation", img: "https://image.tmdb.org/t/p/w500/kOBx412hT9Yt1F0z4xRz6YJkL.jpg" }
+  ];
+
+  function searchMovies() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const resultsContainer = document.getElementById('resultsContainer');
+    resultsContainer.innerHTML = "";
+
+    const filteredMovies = movieList.filter(movie =>
+      movie.title.toLowerCase().includes(query)
+    );
+
+    if (filteredMovies.length === 0) {
+      resultsContainer.innerHTML = "<p>No movies found.</p>";
+      return;
+    }
+
+    filteredMovies.forEach(movie => {
+      resultsContainer.innerHTML += `
+        <div class="movie-card">
+          <img src="${movie.img}" alt="${movie.title} Poster">
+          <h3>${movie.title}</h3>
+          <p>${movie.genre}</p>
+        </div>
+      `;
+    });
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+{% extends "master_nav.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">{{ genre_name }} Movies</h2>
+
+    <!-- Dropdown for Genres -->
+    <div class="mb-3">
+        <select class="form-select" onchange="location = this.value;">
+            <option value="{{ url_for('genre_page', genre_name='all') }}">All Genres</option>
+            {% for genre in unique_genres %}
+                <option value="{{ url_for('genre_page', genre_name=genre) }}"
+                        {% if genre.lower() == genre_name.lower() %}selected{% endif %}>
+                    {{ genre }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    {% if genre_movies %}
+        <div class="row">
+            {% for movie in genre_movies %}
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="https://image.tmdb.org/t/p/w200{{ movie['poster_path'] }}"
+                         class="card-img-top"
+                         alt="{{ movie['title'] }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ movie['title'] }}</h5>
+                        <p class="card-text">
+                            {{ movie['overview'][:100] }}{% if movie['overview']|length > 100 %}...{% endif %}
+                        </p>
+                    </div>
+                    <div class="card-footer text-muted">
+                        ⭐ {{ movie['vote_average'] }} | {{ movie['vote_count'] }} votes
+                        <br>
+                        <small>Released: {{ movie['release_date'] }}</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center text-muted">No movies found in this genre.</p>
+    {% endif %}
+</div>
+{% endblock %}

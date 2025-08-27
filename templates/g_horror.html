@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Horror Movies</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+        .movie-list {
+            padding: 20px;
+        }
+        .movie-card {
+            background: #f2f2f2;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+{% include 'master_nav.html' %}
+
+<div class="movie-list">
+    <h1>👻 Horror Movies</h1>
+
+    <div class="movie-card">
+        <h3>The Conjuring</h3>
+        <p>Rating: ⭐ 7.5 | Year: 2013</p>
+    </div>
+
+    <div class="movie-card">
+        <h3>Insidious</h3>
+        <p>Rating: ⭐ 6.8 | Year: 2010</p>
+    </div>
+
+    <div class="movie-card">
+        <h3>Hereditary</h3>
+        <p>Rating: ⭐ 7.3 | Year: 2018</p>
+    </div>
+
+</div>
+
+<script>
+    fetch("master_nav.html")
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("navbar").innerHTML = data;
+        })
+        .catch(error => {
+            console.error("Error loading navbar:", error);
+        });
+</script>
+
+</body>
+</html>

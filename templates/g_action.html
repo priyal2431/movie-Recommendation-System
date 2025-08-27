@@ -1,0 +1,60 @@
+<!-- action.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Action Movies</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+        .movie-list {
+            padding: 20px;
+        }
+        .movie-card {
+            background: #f5f5f5;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+{% include 'master_nav.html' %}
+
+<div class="movie-list">
+    <h1>🎬 Action Movies</h1>
+
+    <div class="movie-card">
+        <h3>John Wick</h3>
+        <p>Rating: ⭐ 8.4 | Year: 2014</p>
+    </div>
+
+    <div class="movie-card">
+        <h3>Mad Max: Fury Road</h3>
+        <p>Rating: ⭐ 8.1 | Year: 2015</p>
+    </div>
+
+    <div class="movie-card">
+        <h3>The Dark Knight</h3>
+        <p>Rating: ⭐ 9.0 | Year: 2008</p>
+    </div>
+
+</div>
+
+<script>
+    // Inject navbar from nav.html
+    fetch("master_nav.html")
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("navbar").innerHTML = data;
+        })
+        .catch(error => {
+            console.error("Error loading navbar:", error);
+        });
+</script>
+
+</body>
+</html>

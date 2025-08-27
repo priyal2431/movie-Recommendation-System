@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Drama Movies</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+        .movie-list {
+            padding: 20px;
+        }
+        .movie-card {
+            background: #f2f2f2;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+{% include 'master_nav.html' %}
+
+<div class="movie-list">
+    <h1>🎭 Drama Movies</h1>
+
+    <div class="movie-card">
+        <h3>The Shawshank Redemption</h3>
+        <p>Rating: ⭐ 9.3 | Year: 1994</p>
+    </div>
+
+    <div class="movie-card">
+        <h3>Forrest Gump</h3>
+        <p>Rating: ⭐ 8.8 | Year: 1994</p>
+    </div>
+
+    <div class="movie-card">
+        <h3>The Pursuit of Happyness</h3>
+        <p>Rating: ⭐ 8.0 | Year: 2006</p>
+    </div>
+
+</div>
+
+<script>
+    // Load navigation bar
+    fetch("master_nav.html")
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("navbar").innerHTML = data;
+        })
+        .catch(error => {
+            console.error("Error loading navbar:", error);
+        });
+</script>
+
+</body>
+</html>
